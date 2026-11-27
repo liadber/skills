@@ -7,26 +7,36 @@ description: Use when writing or reviewing research text, such as an abstract, a
 
 The purpose of the text is to pass information on. A paper is the moment its author stopped and said "now I know something", and wants other people to know it or use it. A reader who opens the text and does not understand it got nothing. Judge every choice by what the reader takes away.
 
-## List the parts before choosing an order
+## The parts, in order
 
-Name each part of the argument before writing a sentence:
+Name each part of the argument before writing a sentence. This is the order to start from:
 
-- **Definition**: the terms and the phenomenon. This is what was known before the work.
-- **Goal**: the question the work answers.
-- **Observations**: what was seen on the way, and only those the argument rests on.
-- **What was done**: the experiments. This is a part of its own. The same goal could be reached with other experiments.
-- **Finding**: the one thing the work shows, in one sentence.
-- **Motivation**: why the question matters. Spend words on it only when it is not obvious.
+1. **Definition**: the terms and the phenomenon, kept short. Give only what the reader needs in order to understand the finding.
+2. **Motivation**: why the question matters. Only when it is not obvious.
+3. **Goal**: the question the work answers.
+4. **Finding**: the one thing the work shows, in one sentence.
+5. **Observations**: what was seen on the way, and only those the finding rests on.
+6. **What was done**: the experiments, in one sentence that tells the reader what kind of work this is.
 
-Then choose the order. Put the finding early. A reader gives the text one line at a time, and the thing to remember should reach them first. In an abstract the experiments get one sentence, which tells the reader what kind of work this is.
+Three things are fixed. The definition opens, because it is the only part the reader already knows. The finding comes before the way it was found, and is never kept for the end. The experiments come last.
 
-## Flow of words
+Three things can move. The motivation can go when the importance is clear. The goal can merge into the definition, when defining the phenomenon already raises the question. The observations can come before the finding or after it, whichever reads more easily.
 
-Start a sentence with what the reader already knows and end it with what is new. The end of one sentence should be close to the start of the next. The same holds for a paragraph and for the whole text: background first, the surprise after it.
+A reader gives the text one line at a time, and decides at each line whether to go on. A chronological order builds suspense and holds the finding back.
+
+## Efficiency and storytelling
+
+There is a trade-off here, between efficiency and story. A paper packs as much information as it can into little space, and it is still read by people. Take from storytelling the order and the interest, and leave out the suspense: the information that matters is never held back.
+
+## Flow
+
+### Flow of words
+
+Start a sentence with what the reader already knows and end it with what is new. The end of one sentence should be close to the start of the next. The same holds for a paragraph and for the whole text: background first, the surprise after it. This rule is about how sentences connect. It is not a reason to keep the finding for the end.
 
 Check: read only the first words of each sentence. The reader should have met them already.
 
-## Flow of ideas
+### Flow of ideas
 
 Each claim comes after what the reader needs in order to understand it, and leads to the next claim. The links carry the argument: we observed, we hypothesised, therefore.
 
