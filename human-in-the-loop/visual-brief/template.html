@@ -1,0 +1,193 @@
+<title>Brief title</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+<style>
+/* A visual brief: one flowing column. Each idea is text with a small picture set into it.
+   The pictures take their colors from these variables, so they follow both themes. */
+:root{
+  --desk:light-dark(#E8EBF2,#0D1020); --sheet:light-dark(#FFFFFF,#171B2E);
+  --text:light-dark(#1A2142,#EEF0FA); --quiet:light-dark(#5A648C,#A9B0CE); --hairline:light-dark(#D5DAE8,#343B5C);
+  --main:light-dark(#2B63F0,#7BA2FF); --main-soft:light-dark(#DFE9FF,#22315F);
+  --warm:light-dark(#E8963C,#F2B062); --warm-soft:light-dark(#FDEBD4,#463419);
+  color-scheme:light dark;
+}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+body{font:17px/1.6 "Rubik","Segoe UI",Arial,sans-serif;color:var(--text);background:var(--desk);margin:0}
+.frame{padding:20px 14px 40px}
+.brief,.save{max-width:780px;margin-inline:auto;box-sizing:border-box}
+.brief{padding:48px 52px 34px;border-radius:6px;background:var(--sheet)}
+.brief > * + *{margin-top:30px}
+h1,h2,h3,p,ol,pre,blockquote{margin:0}
+h1{font-weight:800;font-size:42px;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
+.point{color:var(--main);font-weight:500;font-size:20px;line-height:1.4;margin-top:12px;text-wrap:balance}
+svg.pic{height:auto;max-width:100%;display:block}
+.opening{font-size:18.5px;padding-bottom:28px;border-bottom:1.5px solid var(--hairline)}
+
+/* a label with a line: over a group of ideas, and over the sources */
+.part{display:flex;align-items:center;gap:14px;color:var(--main);font-weight:700;font-size:13.5px;letter-spacing:.07em;text-transform:uppercase}
+.part::after{content:"";flex:1;border-top:1.5px solid var(--hairline)}
+.part + *{margin-top:20px}
+
+/* a picture floats in its text, at its own size: beside the title, and in every idea */
+header,.idea{display:flow-root}
+header svg.pic,.idea svg.pic{margin-inline-start:26px;margin-bottom:6px;max-width:46%;float:inline-end}
+h2{font-weight:700;font-size:23px;line-height:1.2;text-wrap:balance}
+.idea > * + *:not(svg){margin-top:8px}
+
+/* two ideas that pull against each other, in one frame */
+.versus{display:flex;column-gap:28px;padding:22px 26px;border:1.5px solid var(--hairline);border-radius:14px}
+.versus > div{flex:1 1 0;min-width:0}
+.versus > div > * + *{margin-top:8px}
+.versus > div + div{padding-inline-start:28px;border-inline-start:1.5px solid var(--hairline)}
+h3{font-weight:700;font-size:20px;line-height:1.2}
+
+.keep{padding-inline-start:18px;border-inline-start:6px solid var(--main);font-weight:700;font-size:24px;line-height:1.3;letter-spacing:-.01em;text-wrap:balance}
+/* what to do next: a panel of its own, with numbered discs */
+.steps{padding:24px 28px;border-radius:14px;background:var(--warm-soft)}
+.steps > * + *{margin-top:12px}
+.steps ol{padding:0;list-style:none;counter-reset:step}
+.steps li{padding-inline-start:38px;position:relative;counter-increment:step}
+.steps li + li{margin-top:8px}
+.steps li::before{content:counter(step);position:absolute;inset-inline-start:0;top:1px;width:26px;border-radius:50%;background:var(--warm);color:#1A2142;font-weight:700;font-size:14px;line-height:26px;text-align:center}
+.steps code{background:var(--sheet)}
+code,pre{unicode-bidi:isolate;direction:ltr;font-family:ui-monospace,Menlo,Consolas,monospace}
+code{padding:1px 5px;border-radius:5px;background:var(--main-soft);font-size:.9em}
+pre{padding:12px 16px;border-radius:10px;color:var(--sheet);background:var(--text);font-size:14.5px;line-height:1.55;text-align:left;white-space:pre-wrap}
+/* a framed note: one thing set apart */
+.note{padding:16px 20px;border:1.5px solid var(--main);border-radius:14px}
+.note strong{color:var(--main)}
+blockquote{padding-inline-start:36px;position:relative;font-style:italic}
+blockquote::before{content:"\201C";position:absolute;inset-inline-start:0;top:-6px;color:var(--main);font:800 50px/1 Georgia,serif}
+blockquote cite{color:var(--quiet);font-size:13px;font-style:normal;display:block}
+.sources ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px 26px}
+.sources li{min-width:0;padding-inline-start:12px;border-inline-start:3px solid var(--main-soft);font-size:14px;font-weight:500}
+.sources li span{display:block;color:var(--quiet);font-size:12.5px;font-weight:400;unicode-bidi:isolate;direction:ltr;overflow-wrap:anywhere}
+[dir="rtl"] .sources li span{text-align:right}
+.save{text-align:end;font-size:14px;margin-bottom:10px}
+.save button{cursor:pointer;padding:6px 14px;border-radius:8px;border:1.5px solid var(--hairline);background:var(--sheet);color:var(--text);font:inherit;font-weight:500}
+@media (max-width:600px){
+  .brief{padding:28px 20px 24px}
+  h1{font-size:33px}
+  header svg.pic,.idea svg.pic{float:none;margin:0 0 10px;max-width:70%}
+  .versus{display:block}
+  .versus > div + div{border:0;padding:0;margin-top:24px}
+  .sources ul{grid-template-columns:1fr}
+}
+</style>
+
+<div class="frame">
+  <div class="save" hidden>
+    <span id="save_note" role="status"></span>
+    <button type="button" id="save_pdf">Save as PDF</button>
+  </div>
+
+  <!-- For a right-to-left language set dir="rtl" here. -->
+  <main class="brief" dir="ltr">
+
+    <header>
+      <!-- The picture of the whole brief, beside the title. A stand-in: replace it with a picture of the main idea. -->
+      <svg class="pic" viewBox="0 0 230 150" width="230" height="150" role="img" aria-label="Stand-in picture: a lighthouse lighting the way for a boat">
+        <path d="M146 28 L226 8 V66 Z" fill="var(--warm-soft)"/>
+        <path d="M100 132 L110 46 H136 L146 132 Z" fill="var(--sheet)" stroke="var(--text)" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M106 84 H140 M103 108 H143" stroke="var(--main)" stroke-width="7"/>
+        <rect x="110" y="24" width="26" height="22" rx="3" fill="var(--warm)" stroke="var(--text)" stroke-width="3"/>
+        <path d="M104 24 L123 8 L142 24 Z" fill="var(--text)"/>
+        <path d="M6 134 q14 -10 28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0" fill="none" stroke="var(--main)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M14 118 H68 L58 130 H24 Z M40 118 V88 L60 110 H40" fill="var(--main-soft)" stroke="var(--text)" stroke-width="3" stroke-linejoin="round"/>
+      </svg>
+      <h1>The topic, as a title</h1>
+      <p class="point">The sentence the reader should leave with.</p>
+    </header>
+
+    <p class="opening">The situation the reader is in: the question or the problem this brief answers.</p>
+
+    <!-- A brief with many ideas gathers them into groups. A label opens each group: <p class="part">The name of the group</p> -->
+
+    <!-- An idea. Repeat for every idea. -->
+    <section class="idea">
+      <svg class="pic" viewBox="0 0 150 104" width="150" height="104" role="img" aria-label="Stand-in picture: a letter leaving its envelope">
+        <rect x="38" y="8" width="74" height="56" rx="5" fill="var(--sheet)" stroke="var(--text)" stroke-width="3"/>
+        <path d="M52 24 H98 M52 36 H86" stroke="var(--quiet)" stroke-width="3" stroke-linecap="round"/>
+        <rect x="16" y="40" width="118" height="58" rx="8" fill="var(--main-soft)" stroke="var(--text)" stroke-width="3"/>
+        <path d="M18 44 L75 76 L132 44" fill="none" stroke="var(--text)" stroke-width="3" stroke-linejoin="round"/>
+      </svg>
+      <h2>The first idea, said as a claim</h2>
+      <p>What there is to say about it. Commands and names look like <code>this</code>.</p>
+    </section>
+
+    <section class="idea">
+      <svg class="pic" viewBox="0 0 190 84" width="190" height="84" role="img" aria-label="Stand-in picture: a key">
+        <circle cx="42" cy="42" r="28" fill="var(--warm-soft)" stroke="var(--text)" stroke-width="3"/>
+        <circle cx="34" cy="42" r="8" fill="var(--sheet)" stroke="var(--text)" stroke-width="3"/>
+        <path d="M70 42 H176 M146 42 V60 M164 42 V54" fill="none" stroke="var(--text)" stroke-width="6" stroke-linecap="round"/>
+      </svg>
+      <h2>The second idea, said as a claim</h2>
+      <p>What there is to say about it.</p>
+      <blockquote>Words quoted from a source, unchanged.<cite>The source</cite></blockquote>
+    </section>
+
+    <!-- Two ideas that pull against each other. -->
+    <section class="versus">
+      <div>
+        <svg class="pic" viewBox="0 0 110 84" width="110" height="84" role="img" aria-label="Stand-in picture: the sun">
+          <circle cx="55" cy="42" r="20" fill="var(--warm)" stroke="var(--text)" stroke-width="3"/>
+          <path d="M55 6 V14 M55 70 V78 M19 42 H27 M83 42 H91 M30 17 l6 6 M74 61 l6 6 M80 17 l-6 6 M36 61 l-6 6" stroke="var(--text)" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <h3>One way</h3>
+        <p>What it gives and what it costs.</p>
+      </div>
+      <div>
+        <svg class="pic" viewBox="0 0 110 84" width="110" height="84" role="img" aria-label="Stand-in picture: the moon and a star">
+          <path d="M66 12 A32 32 0 1 0 90 62 A26 26 0 1 1 66 12 Z" fill="var(--main-soft)" stroke="var(--text)" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M26 14 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 Z" fill="var(--main)"/>
+        </svg>
+        <h3>The other way</h3>
+        <p>What it gives and what it costs.</p>
+      </div>
+    </section>
+
+    <!-- A framed note: one thing worth setting apart, such as a term, a number or a warning. -->
+    <aside class="note"><strong>The term.</strong> What the reader should know about it.</aside>
+
+    <p class="keep">The line the whole brief turns on.</p>
+
+    <section class="steps">
+      <h2>Try it</h2>
+      <ol>
+        <li>Start with this.</li>
+        <li>Then do this.</li>
+      </ol>
+<pre>the command to run</pre>
+    </section>
+
+    <footer class="sources">
+      <p class="part">Sources</p>
+      <ul>
+        <li>The name of the page<span>https://example.com/the-page-this-came-from</span></li>
+        <li>The name of another page<span>https://example.com/another-page</span></li>
+      </ul>
+    </footer>
+
+  </main>
+</div>
+
+<!-- The render script packs the PDF between these two comments. -->
+<!-- brief-pdf:start --><!-- brief-pdf:end -->
+
+<script>
+// The save button appears when the PDF is packed into the page and the viewer can save a file.
+{
+  const packed = document.getElementById('brief-pdf'), button = document.getElementById('save_pdf');
+  if (packed && button && window.claude) window.claude.use('downloads').then((saver) => {
+    if (!saver) return;
+    const pdf = JSON.parse(packed.textContent), note = document.getElementById('save_note');
+    button.onclick = () => {
+      const bytes = Uint8Array.from(atob(pdf.data), (ch) => ch.charCodeAt(0));
+      note.textContent = '';
+      saver.save({filename: pdf.name, data: new Blob([bytes], {type: 'application/pdf'})})
+        .catch((why) => { if (why.code !== 'declined') note.textContent = 'The file could not be saved. '; });
+    };
+    button.parentElement.hidden = false;
+  });
+}
+</script>
