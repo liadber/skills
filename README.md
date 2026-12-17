@@ -8,6 +8,7 @@ A skill is a folder with a `SKILL.md` file: instructions an agent loads when it 
 | --- | --- |
 | [research](research) | Working with research papers |
 | [human-in-the-loop](human-in-the-loop) | Keeping a person in the loop |
+| [marketing](marketing) | Sharing what a company does |
 
 ## Use
 
