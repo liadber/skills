@@ -1,10 +1,10 @@
 # local-projects
 
-A coordinator, background threads and shared memory for Claude Code, right from the terminal or the editor extension, with all the state kept in your own files.
+A coordinator, background threads and shared memory for Claude Code, for large, long-running projects. It runs on your own machine, in the terminal or the IDE extension, and the state is kept in plain files on your disk.
 
 ## Why
 
-- It runs where you already work, in the terminal or the editor extension.
+- It runs where you already work, in the terminal or the IDE extension.
 - Every thread starts from the project's memory, including threads that run on your own machine.
 - The state is plain files that you can open, edit and hand to a teammate.
 
@@ -22,7 +22,7 @@ The threads are ordinary Claude Code sessions on your computer, so you can open,
 
 ## Use
 
-Open Claude Code in your project's folder, in the terminal or in the editor extension, and run `/local-projects <the first piece of work>`. For example:
+Open Claude Code in your project's folder, in the terminal or in the IDE extension, and run `/local-projects <the first piece of work>`. For example:
 
 ```
 /local-projects fix the login redirect, and separately write the release notes
@@ -53,7 +53,15 @@ The skill installs nothing. Its one script, `watchdog.sh`, needs `bash`.
 
 ## Install
 
-Copy this folder into your skills folder. For Claude Code that is `.claude/skills/` in a project, or `~/.claude/skills/` for all your projects.
+In Claude Code, run:
+
+```
+/plugin install workflows --marketplace liadber/skills
+```
+
+The skill is then `/workflows:local-projects`.
+
+Or copy this folder into your skills folder. For Claude Code that is `.claude/skills/` in a project, or `~/.claude/skills/` for all your projects.
 
 ## Where the memory is
 
