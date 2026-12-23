@@ -22,7 +22,7 @@ The threads are ordinary Claude Code sessions on your computer, so you can open,
 
 ## Use
 
-Open Claude Code in your project's folder, in the terminal or in the IDE extension, and run `/local-projects <the first piece of work>`. For example:
+Open Claude Code in the folder you work in, in the terminal or in the IDE extension, and run `/local-projects <the first piece of work>`. For example:
 
 ```
 /local-projects fix the login redirect, and separately write the release notes
@@ -31,7 +31,7 @@ Open Claude Code in your project's folder, in the terminal or in the IDE extensi
 1. The coordinator checks that your machine has what it needs.
 2. For each piece of work that deserves its own conversation, it writes a brief and starts a thread.
 3. A thread reports when it is done, when it is stuck, or when it needs a decision from you.
-4. Ask "where are we" at any time, also tomorrow in a new session.
+4. Ask "where are we" at any time, also tomorrow, when you resume the conversation.
 
 You can open any thread yourself by running `claude attach <id>` in a terminal. A thread that needs your approval waits for you there, because the coordinator cannot approve for you.
 
@@ -61,11 +61,11 @@ In Claude Code, run:
 
 The skill is then `/workflows:local-projects`.
 
-Or copy this folder into your skills folder. For Claude Code that is `.claude/skills/` in a project, or `~/.claude/skills/` for all your projects.
+Or copy this folder into your skills folder. For Claude Code that is `.claude/skills/` in a repository, or `~/.claude/skills/` for all your repositories.
 
 ## Where the memory is
 
-In Claude Code's own memory folder for your project, `~/.claude/projects/<project>/memory/`, on your computer. Each piece of work has a folder there with three files: `brief.md`, what the thread was asked to do, `state.md`, where things stand, and `log.md`, what was decided along the way.
+In Claude Code's own memory folder for your repository, `~/.claude/projects/<repository>/memory/`, on your computer. Each coordinator has a folder there, named after its session id, with `threads.md`, the list of its threads. Each piece of work has a folder inside it with three files: `brief.md`, what the thread was asked to do, `state.md`, where things stand, and `log.md`, what was decided along the way.
 
 These are plain files on your disk that you can open, edit and delete. The model itself does not run on your computer: as in any Claude Code session, what Claude reads, including these files and your code, is sent to the model.
 
