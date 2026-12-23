@@ -1,0 +1,33 @@
+{
+  "name": "liadber",
+  "description": "Skills I've picked up along the way",
+  "owner": {
+    "name": "Liad Bercovitch"
+  },
+  "plugins": [
+    {
+      "name": "research",
+      "source": "./research",
+      "description": "Working with research papers: writing, visualization, communication, scouting and follow-ups",
+      "skills": ["./writing", "./visualization", "./communication", "./scouting", "./follow-ups"]
+    },
+    {
+      "name": "human-in-the-loop",
+      "source": "./human-in-the-loop",
+      "description": "Keeping a person in the loop: visual-brief turns a topic into one page that is easy to take in",
+      "skills": ["./visual-brief"]
+    },
+    {
+      "name": "marketing",
+      "source": "./marketing",
+      "description": "Sharing what a company does: team-card-gif makes a short video of an employee's card on the TAG About page",
+      "skills": ["./team-card-gif"]
+    },
+    {
+      "name": "workflows",
+      "source": "./workflows",
+      "description": "Ways of organizing work with an agent: local-projects runs a large, long-running project from one conversation",
+      "skills": ["./local-projects"]
+    }
+  ]
+}

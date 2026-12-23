@@ -15,7 +15,7 @@ This conversation is the **coordinator**.
 
 1. **Check the tools.** You need `ListAgents`, `SendMessage` and `claude agents --json`. If something is missing, say so plainly and don't work around it.
 2. **Check the directory.** In a git repository each thread edits in its own worktree, so threads can't overwrite each other. Outside a repository they all edit the same files in place, so tell the user.
-3. **Keep your session id.** `ListAgents` gives this session's name, and the row with that name in `claude agents --json --all` has its `sessionId`.
+3. **Keep your session id.** `ListAgents` gives this session's name, and the row with that name in `claude agents --json --all` has its `sessionId`. The project's folder in memory is named after it.
 
 ## How the coordinator routes work
 
@@ -31,13 +31,13 @@ This conversation is the **coordinator**.
 
 Your context is what the whole project rests on: this is the only conversation that goes on for weeks, and whatever enters it stays. Use your judgment before doing something yourself.
 
-**One piece of work, one thread.** Before opening a new one, look for a thread that already owns the work, first in project memory and then in `claude agents --json --all`.
+**One piece of work, one thread.** Before opening a new one, look in the project's `threads.md` for a thread that already owns the work.
 
 ## Opening a thread
 
-1. **Write the brief** in a new folder for the thread. The brief is all the thread knows about the work, so give it the context it needs to work without asking the user anything they have already said. Include your session id.
+1. **Write the brief** in a new folder for the thread, inside the project's folder. The brief is all the thread knows about the work, so give it the context it needs to work without asking the user anything they have already said. Include your session id.
 2. **Choose the model.** A smaller one for reading, gathering and checking, a stronger one for judgment, design or careful code. Without `--model` the thread gets the user's default, which is often the most expensive. Tell the user which one you chose.
-3. **Start it** from the project directory, under a short name the user will recognize, and put the name and the printed id in the work's line in `MEMORY.md`:
+3. **Start it** from the directory you are working in, under a short name the user will recognize, and add a line with the name and the printed id to `threads.md`:
 
    ```bash
    claude --bg --name "<thread name>" --model <model> "Read <path to brief.md> and ${CLAUDE_SKILL_DIR}/thread-rules.md, then do the work the brief describes."
@@ -58,25 +58,25 @@ The user's approval can't go through you: a thread treats anything you relay as 
 
 ## Memory
 
-Everything lives in `~/.claude/projects/<project>/memory/`, which every session in the repository reads.
+Everything lives in `~/.claude/projects/<repository>/memory/`, which every session in the repository reads. Each project has its own folder there, named after its coordinator's session id.
 
-- **`MEMORY.md`** is the index: one line per open piece of work, naming its thread's folder. Only the first 200 lines or 25KB are read, so the line comes out once the work is finished.
-- **What applies to every thread** goes in project memory, or in `CLAUDE.md` when it is a rule about the repository. When the user corrects something that applies to all of them, save it there so they only have to say it once.
-- **`<thread name>/brief.md`** is what the thread was asked to do.
-- **`<thread name>/state.md`** is where the work stands now. The thread writes it.
-- **`<thread name>/log.md`** is the history. You and the thread both add lines at its end.
+- **`<session id>/threads.md`** lists the project's threads, one line each, with the name and id.
+- **What applies to every thread** goes in the repository's memory, or in `CLAUDE.md` when it is a rule about the repository. When the user corrects something that applies to all of them, save it there so they only have to say it once.
+- **`<session id>/<thread name>/brief.md`** is what the thread was asked to do.
+- **`<session id>/<thread name>/state.md`** is where the work stands now. The thread writes it.
+- **`<session id>/<thread name>/log.md`** is the history. You and the thread both add lines at its end.
 - **The same folder** holds anything else that must not be lost.
 
 You add what the user decides in this conversation as a line at the end of the thread's log, in the same turn, because a long conversation gets summarized without warning.
 
 ## Finishing a piece of work
 
-Add how it ended as a line at the end of the thread's log, remove the line from `MEMORY.md`, and run `claude stop <id>`.
+Add how it ended as a line at the end of the thread's log, mark the thread as finished in `threads.md`, and run `claude stop <id>`.
 
 `claude rm <id>` also deletes the thread's worktree. Run it only when the user says so, after the changes are committed and pushed.
 
 ## What to know about Claude Code
 
-- **States.** `claude agents --json --all` lists every session. `blocked` means the thread needs the user. `done` means its last turn ended, not that the work is finished. A `status` of `idle` means it ended its turn. The `status` field goes away when the process is stopped, which happens after an hour unattended.
+- **States.** `claude agents --json --all` lists every session on the machine, including other conversations' threads. Yours are the ones whose ids are in `threads.md`. `blocked` means the thread needs the user. `done` means its last turn ended, not that the work is finished. A `status` of `idle` means it ended its turn. The `status` field goes away when the process is stopped, which happens after an hour unattended.
 - **Stuck.** A thread stopped at a permission prompt, or at one of the terminal's first-run questions, is in the middle of a turn and can't send anything.
 - **Sleep and shutdown.** Sleep pauses the threads, and shutdown stops them. `claude respawn <id>`, or attaching, brings a stopped thread back with its conversation.
